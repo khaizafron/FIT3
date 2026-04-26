@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-brand-primary: #ffffff;
+  --color-brand-accent: #e5e7eb;
+  --color-brand-dark: #000000;
+  --color-bg: #050505;
+
+  /* Neumorphic shadow stack from Reference 04 */
+  --card-shadow: 
+    0px 0.7px 0.7px -0.67px rgba(0, 0, 0, 0.08),
+    0px 1.8px 1.8px -1.33px rgba(0, 0, 0, 0.08),
+    0px 3.6px 3.6px -2px rgba(0, 0, 0, 0.07),
+    0px 6.9px 6.9px -2.67px rgba(0, 0, 0, 0.07),
+    0px 13.6px 13.6px -3.33px rgba(0, 0, 0, 0.05),
+    0px 30px 30px -4px rgba(0, 0, 0, 0.02),
+    inset 0px 3px 1px 0px rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-white font-sans antialiased overflow-x-hidden;
+    background-color: #050505;
+  }
+}
+
+.card-neumorphic {
+  @apply bg-white/5 border border-white/5 rounded-[2.5rem];
+  box-shadow: var(--card-shadow);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.glass-pill {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1 text-xs font-medium tracking-widest uppercase;
+}
+
+/* Typography */
+.text-sharp {
+  @apply tracking-tighter leading-[0.9] font-medium;
+}
+
+.text-cinematic {
+  @apply tracking-widest uppercase text-xs opacity-50;
+}
+
+/* Scroll Engine Styles */
+.hero-canvas-container {
+  @apply sticky top-0 h-screen w-full overflow-hidden;
+}
+
+.hero-canvas {
+  @apply block h-full w-full object-cover;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.button-premium {
+  @apply px-8 py-4 bg-white text-black font-semibold rounded-full transition-all duration-300 hover:bg-white/90 active:scale-95;
+}
+
+.button-outline {
+  @apply px-8 py-4 border border-white/20 text-white font-semibold rounded-full transition-all duration-300 hover:bg-white hover:text-black active:scale-95;
+}

@@ -1,6 +1,6 @@
 # FIT3 Premium Automotive
 
-Premium automotive detailing website with a cinematic scroll experience, responsive storytelling sections, and a high-contrast visual system built for the FIT3 brand.
+FIT3 Premium Automotive is a cinematic scroll-based website for premium car wash, detailing, and automotive preservation. The experience combines immersive motion, high-end branding, and responsive sections for services, packages, brand story, and testimonials.
 
 ## Powered By
 
@@ -12,19 +12,20 @@ Building efficiently by **Khairulanuar Khaidir**.
 
 ## Copyright
 
-All source code in this repository is copyrighted by **Luxera Cognitive Resources**.
+All source code in this repository is the intellectual property of **Luxera Cognitive Resources**.
 
 Copyright (c) 2026 Luxera Cognitive Resources. All rights reserved.
 
 ## Overview
 
-FIT3 is a luxury automotive presentation site focused on:
+This project delivers:
 
 - scroll-driven hero storytelling
-- premium car wash and detailing positioning
-- responsive layout for desktop and mobile
-- cinematic motion and immersive transitions
-- branded content sections for services, packages, brand story, and testimonials
+- premium automotive branding
+- responsive desktop and mobile layouts
+- animated content sections
+- canvas-based frame rendering for the hero experience
+- a polished call-to-action flow for high-value service presentation
 
 ## Tech Stack
 
@@ -35,12 +36,19 @@ FIT3 is a luxury automotive presentation site focused on:
 - Motion
 - Lenis
 - Lucide React
+- @phosphor-icons/react
+- Express
+- Google GenAI SDK
 
 ## Project Structure
 
 - `src/App.tsx` - main page composition
-- `src/components/ScrollHero.tsx` - scroll-based canvas hero experience
-- `src/components/Sections/Content.tsx` - supporting content sections
+- `src/main.tsx` - app bootstrap
+- `src/index.css` - global styles
+- `src/components/ScrollHero.tsx` - scroll-based hero renderer
+- `src/components/Sections/Content.tsx` - services and content sections
+- `src/components/ui/CpuArchitecture.tsx` - decorative UI layer
+- `src/components/ui/AnimatedSection.tsx` - animated section wrapper
 - `public/desktop-frame/` - desktop hero frames
 - `public/mobile-frame/` - mobile hero frames
 - `public/fit3-logo.PNG` - primary logo asset
@@ -58,13 +66,13 @@ FIT3 is a luxury automotive presentation site focused on:
    npm install
    ```
 
-2. Create your local environment file if needed:
+2. Create your local environment file:
 
    ```bash
    cp .env.example .env.local
    ```
 
-3. Update `.env.local` with your values if your deployment requires them.
+3. Update `.env.local` if your deployment uses API keys or runtime configuration.
 
 4. Start the development server:
 
@@ -72,11 +80,11 @@ FIT3 is a luxury automotive presentation site focused on:
    npm run dev
    ```
 
-5. Open the site at the Vite local URL shown in the terminal.
+5. Open the local Vite URL shown in the terminal.
 
 ## Available Scripts
 
-- `npm run dev` - start the local development server
+- `npm run dev` - start the development server on port 3000
 - `npm run build` - create a production build
 - `npm run preview` - preview the production build locally
 - `npm run lint` - run TypeScript type checking
@@ -84,9 +92,12 @@ FIT3 is a luxury automotive presentation site focused on:
 
 ## Environment Variables
 
-The repository includes `.env.example` for runtime configuration. If your setup uses Gemini-related features or hosted callbacks, define the variables shown there in `.env.local`.
+The project includes `.env.example` with the expected runtime variables.
+
+- `GEMINI_API_KEY` - used for Gemini-related API calls
+- `APP_URL` - application URL for hosted environments or callbacks
 
 ## Notes
 
-- The website is designed around large visual assets in `public/desktop-frame/` and `public/mobile-frame/`.
-- The hero experience is scroll-driven, so replacing the frame assets will directly affect the page narrative.
+- The hero section depends on large frame assets in `public/desktop-frame/` and `public/mobile-frame/`.
+- If those assets change, the scroll storytelling experience will change as well.
